@@ -1,0 +1,77 @@
+# ─── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+develop-eggs/
+downloads/
+wheels/
+*.egg
+MANIFEST
+pip-wheel-metadata/
+*.spec
+
+# ─── Virtual environments ─────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.python-version
+pyvenv.cfg
+
+# ─── Инструменты / кэши ───────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.log
+
+# ─── Данные, генерируемые приложением ─────────────────────
+pip_cache.json
+custom_sets.json
+
+# ─── Секреты и окружение ──────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+secrets.toml
+secrets.yaml
+secrets.yml
+credentials.json
+token.json
+
+# ─── IDE / редакторы ──────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.claude/
+.cursor/
+
+# ─── ОС ───────────────────────────────────────────────────
+.DS_Store
+._*
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
