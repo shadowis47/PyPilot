@@ -97,7 +97,7 @@ class PackagesView:
                 )
                 app.after(0, lambda: self.open_details_window(pkg_name, out))
             except Exception as ex:
-                app.after(0, lambda: messagebox.showerror("Ошибка", f"Не удалось получить информацию: {ex}"))
+                app.after(0, lambda e=ex: messagebox.showerror("Ошибка", f"Не удалось получить информацию: {e}"))
 
         threading.Thread(target=worker, daemon=True).start()
 

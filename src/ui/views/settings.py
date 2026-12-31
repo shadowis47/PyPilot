@@ -83,7 +83,7 @@ class SettingsView:
                 else:
                     app.after(0, lambda: app._finish_task("Найдены конфликты", C.WARN))
             except Exception as ex:
-                app.after(0, lambda: app._add_log(f"[ОШИБКА] {ex}\n"))
+                app.after(0, lambda e=ex: app._add_log(f"[ОШИБКА] {e}\n"))
                 app.after(0, lambda: app._finish_task("Ошибка проверки", C.DANGER))
 
         threading.Thread(target=worker, daemon=True).start()
@@ -157,7 +157,7 @@ def fix_dependencies(app):
                 app.after(0, lambda: app._finish_task("Ошибка при исправлении зависимостей", C.DANGER))
 
         except Exception as ex:
-            app.after(0, lambda: app._add_log(f"[ОШИБКА] {ex}\n"))
+            app.after(0, lambda e=ex: app._add_log(f"[ОШИБКА] {e}\n"))
             app.after(0, lambda: app._finish_task("Ошибка анализа", C.DANGER))
 
     threading.Thread(target=worker, daemon=True).start()

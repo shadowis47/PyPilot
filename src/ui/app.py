@@ -121,6 +121,7 @@ class App(ctk.CTk):
             del self._views["settings"]
             self._view_ctrls.pop("settings", None)
             if self._current_key == "settings":
+                self._current_key = None
                 self.show_view("settings")
 
     # ════════════════ ЛОГИ И PIP ════════════════
@@ -158,7 +159,7 @@ class App(ctk.CTk):
                 else:
                     self.after(0, lambda: self._finish_task(f"{task_name} — Ошибка (код {process.returncode})", C.DANGER))
             except Exception as ex:
-                self.after(0, lambda: self._add_log(f"\n[ОШИБКА] {ex}\n"))
+                self.after(0, lambda e=ex: self._add_log(f"\n[ОШИБКА] {e}\n"))
                 self.after(0, lambda: self._finish_task(f"{task_name} — Ошибка", C.DANGER))
             finally:
                 self._is_pip_running = False
