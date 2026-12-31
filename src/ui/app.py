@@ -10,7 +10,7 @@ import customtkinter as ctk
 from tkinter import ttk
 
 from ..config import APP_NAME, C, PIP_ENV
-from ..utils.pip_manager import find_updates, get_installed_packages
+from ..utils.pip_manager import find_updates, get_installed_packages, get_pip_command
 from ..utils.storage import load_cache, load_custom_sets, load_info_content, save_cache
 from .components import SidebarButton
 from .splash import SplashScreen
@@ -143,7 +143,7 @@ class App(ctk.CTk):
         def worker():
             try:
                 process = subprocess.Popen(
-                    [sys.executable, "-m", "pip"] + cmd,
+                    get_pip_command() + cmd,
                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                     text=True, bufsize=1, encoding='utf-8', errors='replace',
                     env=PIP_ENV

@@ -2,13 +2,13 @@
 
 import os
 import subprocess
-import sys
 import threading
 
 import customtkinter as ctk
 from tkinter import ttk, messagebox, filedialog
 
 from ...config import C, PIP_ENV
+from ...utils.pip_manager import get_pip_command
 
 
 class PackagesView:
@@ -91,7 +91,7 @@ class PackagesView:
         def worker():
             try:
                 out = subprocess.check_output(
-                    [sys.executable, "-m", "pip", "show", pkg_name],
+                    get_pip_command() + ["show", pkg_name],
                     text=True, stderr=subprocess.STDOUT,
                     encoding='utf-8', errors='replace', env=PIP_ENV
                 )

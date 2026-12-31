@@ -1,15 +1,31 @@
 """Конфигурация PyPilot: метаданные, пути к файлам, окружение pip, палитра и наборы."""
 
 import os
+import shutil
+import sys
 
 # ─── Метаданные ───────────────────────────────────────────
 APP_NAME = "PyPilot"
 APP_VERSION = "2.2.1"
 APP_AUTHOR = "Nerix's projects"
 
-# ─── Пути к файлам данных (относительно корня проекта) ────
-# src/config.py → src/ → корень проекта (директория, где лежит main.py)
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# ─── Пути к файлам данных (рядом с приложением) ───────────
+# Обычный запуск: src/config.py → src/ → корень проекта (директория с main.py).
+# Сборка PyInstaller (--onefile): директория рядом с .exe, чтобы info.jh,
+# pip_cache.json и custom_sets.json сохранялись между запусками.
+if getattr(sys, "frozen", False):
+    BASE_DIR = os.path.dirname(sys.executable)
+    # В --onefile info.jh лежит внутри бандла (_MEIPASS); при первом запуске
+    # копируем его рядом с .exe, чтобы файл был доступен и сохранялся.
+    bundled_info = os.path.join(getattr(sys, "_MEIPASS", ""), "info.jh")
+    target_info = os.path.join(BASE_DIR, "info.jh")
+    if os.path.exists(bundled_info) and not os.path.exists(target_info):
+        try:
+            shutil.copyfile(bundled_info, target_info)
+        except OSError:
+            pass
+else:
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CACHE_FILE = os.path.join(BASE_DIR, "pip_cache.json")
 CUSTOM_SETS_FILE = os.path.join(BASE_DIR, "custom_sets.json")

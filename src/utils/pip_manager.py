@@ -3,6 +3,7 @@
 import concurrent.futures
 import json
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -16,10 +17,28 @@ PYPI_JSON_URL = "https://pypi.org/pypi/{name}/json"
 PYPI_SEARCH_URL = "https://pypi.org/search/?q={query}"
 
 
+def get_pip_command():
+    """Базовая команда запуска pip.
+
+    В обычном запуске используется текущий интерпретатор. В сборке PyInstaller
+    (sys.frozen) sys.executable указывает на сам PyPilot.exe, поэтому берём
+    системный Python через py launcher или python из PATH.
+    """
+    if getattr(sys, "frozen", False):
+        py_launcher = shutil.which("py")
+        if py_launcher:
+            return [py_launcher, "-m", "pip"]
+        python = shutil.which("python")
+        if python:
+            return [python, "-m", "pip"]
+        raise RuntimeError("Python не найден в системе (нужен py launcher или python в PATH)")
+    return [sys.executable, "-m", "pip"]
+
+
 def get_installed_packages():
     try:
         output = subprocess.check_output(
-            [sys.executable, "-m", "pip", "list", "--format=json", "--disable-pip-version-check"],
+            get_pip_command() + ["list", "--format=json", "--disable-pip-version-check"],
             stderr=subprocess.DEVNULL, env=PIP_ENV, encoding="utf-8", errors="replace"
         )
         return json.loads(output)

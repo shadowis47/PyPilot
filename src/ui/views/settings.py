@@ -2,13 +2,13 @@
 
 import re
 import subprocess
-import sys
 import threading
 from datetime import datetime
 
 import customtkinter as ctk
 
 from ...config import C, PIP_ENV
+from ...utils.pip_manager import get_pip_command
 
 
 class SettingsView:
@@ -49,7 +49,7 @@ class SettingsView:
 
         def load_pip_version():
             try:
-                out = subprocess.check_output([sys.executable, "-m", "pip", "--version"], text=True, encoding="utf-8", errors="replace", env=PIP_ENV)
+                out = subprocess.check_output(get_pip_command() + ["--version"], text=True, encoding="utf-8", errors="replace", env=PIP_ENV)
                 ver = out.split(" ")[1]
                 app.after(0, lambda: self.pip_version_label.configure(text=ver))
             except Exception:
@@ -71,7 +71,7 @@ class SettingsView:
             app.after(0, lambda: app._start_task("Проверка зависимостей...", determinate=False))
             try:
                 process = subprocess.run(
-                    [sys.executable, "-m", "pip", "check"],
+                    get_pip_command() + ["check"],
                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                     text=True, encoding="utf-8", errors="replace", env=PIP_ENV
                 )
@@ -103,7 +103,7 @@ def fix_dependencies(app):
         app.after(0, lambda: app._start_task("Анализ конфликтов зависимостей...", determinate=False))
         try:
             process = subprocess.run(
-                [sys.executable, "-m", "pip", "check"],
+                get_pip_command() + ["check"],
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                 text=True, encoding="utf-8", errors="replace", env=PIP_ENV
             )
@@ -141,7 +141,7 @@ def fix_dependencies(app):
             app.after(0, lambda: app._add_log(f"Обнаружены конфликты. Попытка установки/обновления: {pkgs_str}\n"))
 
             process = subprocess.Popen(
-                [sys.executable, "-m", "pip", "install", "--upgrade"] + list(missing_pkgs),
+                get_pip_command() + ["install", "--upgrade"] + list(missing_pkgs),
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                 text=True, bufsize=1, encoding='utf-8', errors='replace', env=PIP_ENV
             )
