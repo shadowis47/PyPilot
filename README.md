@@ -50,11 +50,32 @@ python main.py
 
 ```
 PyPilot/
-├── main.py           # всё приложение: логика и интерфейс
-├── info.jh           # информация о программе для окна «i»
-├── requirements.txt  # внешние зависимости
+├── main.py                    # точка входа: импорт и запуск App
+├── info.jh                    # информация о программе для окна «i»
+├── requirements.txt           # внешние зависимости
 ├── README.md
-└── .gitignore
+├── .gitignore
+└── src/
+    ├── __init__.py
+    ├── config.py              # метаданные, пути к файлам, PIP_ENV, палитра C, BUILTIN_SETS
+    ├── utils/
+    │   ├── __init__.py
+    │   ├── pip_manager.py     # pip list, сравнение версий, запросы к PyPI
+    │   └── storage.py         # кэш обновлений, пользовательские наборы, info.jh
+    └── ui/
+        ├── __init__.py
+        ├── app.py             # класс App: навигация, статус-бар, запуск pip
+        ├── splash.py          # экран загрузки SplashScreen
+        ├── components.py      # кастомные виджеты (SidebarButton)
+        └── views/
+            ├── __init__.py
+            ├── packages.py    # «Установленные пакеты» + окно деталей
+            ├── search.py      # «Поиск на PyPI»
+            ├── updates.py     # «Обновления»
+            ├── sets.py        # «Наборы» + окно добавления набора
+            ├── python_ver.py  # «Версии Python»
+            ├── settings.py    # «Настройки» + авто-исправление зависимостей
+            └── logs.py        # «Логи»
 ```
 
-Во время работы рядом с приложением создаются `pip_cache.json` (кэш проверки обновлений) и `custom_sets.json` (пользовательские наборы) — они исключены из Git через `.gitignore`.
+Запускать приложение можно из любой рабочей директории: `pip_cache.json` (кэш проверки обновлений), `custom_sets.json` (пользовательские наборы) и `info.jh` всегда ищутся в корне проекта (рядом с `main.py`). Создаваемые во время работы `pip_cache.json` и `custom_sets.json` исключены из Git через `.gitignore`.
